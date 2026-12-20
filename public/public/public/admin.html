@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админка — ClipForge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-950 text-white min-h-screen">
+
+  <!-- Login -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center px-4">
+    <div class="w-full max-w-md bg-gray-900 border border-gray-800 rounded-2xl p-8">
+      <h1 class="text-2xl font-bold mb-2">Админка ClipForge</h1>
+      <p class="text-gray-400 text-sm mb-6">Войдите, чтобы редактировать сайт</p>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">Логин</label>
+          <input id="username" type="text" value="admin" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 focus:outline-none focus:border-violet-500">
+        </div>
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">Пароль</label>
+          <input id="password" type="password" value="admin123" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 focus:outline-none focus:border-violet-500">
+        </div>
+        <button onclick="login()" class="w-full bg-violet-600 hover:bg-violet-500 transition py-2.5 rounded-lg font-medium">
+          Войти
+        </button>
+        <p id="login-error" class="text-red-400 text-sm hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="admin-panel" class="hidden">
+    <header class="border-b border-gray-800 bg-gray-900 sticky top-0 z-10">
+      <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div class="font-semibold">ClipForge Admin</div>
+        <div class="flex items-center gap-3">
+          <a href="/" target="_blank" class="text-sm text-gray-400 hover:text-white">Открыть сайт</a>
+          <button onclick="logout()" class="text-sm text-red-400 hover:text-red-300">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-10">
+      
+      <!-- Hero -->
+      <section class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <h2 class="text-lg font-semibold mb-4">Главный экран (Hero)</h2>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Заголовок</label>
+            <input id="hero-title" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Подзаголовок</label>
+            <textarea id="hero-subtitle" rows="2" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm text-gray-400 mb-1">Кнопка 1</label>
+              <input id="cta-primary" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2">
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-1">Кнопка 2</label>
+              <input id="cta-secondary" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-semibold">Возможности</h2>
+          <button onclick="addFeature()" class="text-sm bg-violet-600/20 text-violet-400 px-3 py-1.5 rounded-lg">+ Добавить</button>
+        </div>
+        <div id="features-list" class="space-y-4"></div>
+      </section>
+
+      <!-- Steps -->
+      <section class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <h2 class="text-lg font-semibold mb-4">Как это работает (шаги)</h2>
+        <div id="steps-list" class="space-y-4"></div>
+      </section>
+
+      <!-- Pricing -->
+      <section class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-semibold">Тарифы</h2>
+          <button onclick="addPlan()" class="text-sm bg-violet-600/20 text-violet-400 px-3 py-1.5 rounded-lg">+ Добавить тариф</button>
+        </div>
+        <div id="pricing-list" class="space-y-6"></div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-semibold">FAQ</h2>
+          <button onclick="addFaq()" class="text-sm bg-violet-600/20 text-violet-400 px-3 py-1.5 rounded-lg">+ Добавить вопрос</button>
+        </div>
+        <div id="faq-list" class="space-y-4"></div>
+      </section>
+
+      <!-- Save -->
+      <div class="sticky bottom-4">
+        <button onclick="saveContent()" class="w-full bg-violet-600 hover:bg-violet-500 transition py-3.5 rounded-xl font-semibold text-lg shadow-lg shadow-violet-900/40">
+          Сохранить все изменения
+        </button>
+        <p id="save-status" class="text-center text-sm mt-2 text-gray-400"></p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let token = localStorage.getItem('clipforge_token');
+    let content = null;
+
+    if (token) {
+      showAdmin();
+      loadContent();
+    }
+
+    async function login() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const errorEl = document.getElementById('login-error');
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          errorEl.textContent = data.error || 'Ошибка входа';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        token = data.token;
+        localStorage.setItem('clipforge_token', token);
+        showAdmin();
+        loadContent();
+      } catch (err) {
+        errorEl.textContent = 'Ошибка соединения';
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('clipforge_token');
+      location.reload();
+    }
+
+    function showAdmin() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('admin-panel').classList.remove('hidden');
+    }
+
+    async function loadContent() {
+      try {
+        const res = await fetch('/api/admin/content', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!res.ok) throw new Error('Unauthorized');
+        content = await res.json();
+        fillForm();
+      } catch (err) {
+        logout();
+      }
+    }
+
+    function fillForm() {
+      document.getElementById('hero-title').value = content.hero?.title || '';
+      document.getElementById('hero-subtitle').value = content.hero?.subtitle || '';
+      document.getElementById('cta-primary').value = content.hero?.cta_primary || '';
+      document.getElementById('cta-secondary').value = content.hero?.cta_secondary || '';
+
+      renderFeatures();
+      renderSteps();
+      renderPricing();
+      renderFaq();
+    }
+
+    function renderFeatures() {
+      const list = document.getElementById('features-list');
+      list.innerHTML = (content.features || []).map((f, i) => `
+        <div class="bg-gray-800 rounded-lg p-4 space-y-3">
+          <div class="flex justify-between">
+            <span class="text-sm text-gray-400">Блок ${i+1}</span>
+            <button onclick="removeFeature(${i})" class="text-red-400 text-sm">Удалить</button>
+          </div>
+          <input data-field="title" data-index="${i}" value="${f.title || ''}" placeholder="Заголовок" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">
+          <textarea data-field="description" data-index="${i}" rows="2" placeholder="Описание" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">${f.description || ''}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function renderSteps() {
+      const list = document.getElementById('steps-list');
+      list.innerHTML = (content.steps || []).map((s, i) => `
+        <div class="bg-gray-800 rounded-lg p-4 space-y-3">
+          <div class="text-sm text-gray-400">Шаг ${s.number || i+1}</div>
+          <input data-step-field="title" data-index="${i}" value="${s.title || ''}" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">
+          <textarea data-step-field="description" data-index="${i}" rows="2" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">${s.description || ''}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function renderPricing() {
+      const list = document.getElementById('pricing-list');
+      list.innerHTML = (content.pricing || []).map((p, i) => `
+        <div class="bg-gray-800 rounded-lg p-4 space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-400">Тариф ${i+1}</span>
+            <button onclick="removePlan(${i})" class="text-red-400 text-sm">Удалить</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <input data-plan="name" data-index="${i}" value="${p.name || ''}" placeholder="Название" class="bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">
+            <input data-plan="price" data-index="${i}" type="number" value="${p.price || 0}" placeholder="Цена" class="bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">
+            <input data-plan="period" data-index="${i}" value="${p.period || 'мес'}" placeholder="Период" class="bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">
+            <input data-plan="accounts" data-index="${i}" type="number" value="${p.accounts || 1}" placeholder="Аккаунтов" class="bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">
+            <input data-plan="clips" data-index="${i}" type="number" value="${p.clips || 0}" placeholder="Клипов" class="bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" data-plan="popular" data-index="${i}" ${p.popular ? 'checked' : ''}>
+              Популярный
+            </label>
+          </div>
+          <textarea data-plan="features" data-index="${i}" rows="3" placeholder="Особенности (каждая с новой строки)" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">${(p.features || []).join('\n')}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function renderFaq() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = (content.faq || []).map((f, i) => `
+        <div class="bg-gray-800 rounded-lg p-4 space-y-3">
+          <div class="flex justify-between">
+            <span class="text-sm text-gray-400">Вопрос ${i+1}</span>
+            <button onclick="removeFaq(${i})" class="text-red-400 text-sm">Удалить</button>
+          </div>
+          <input data-faq="question" data-index="${i}" value="${f.question || ''}" placeholder="Вопрос" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">
+          <textarea data-faq="answer" data-index="${i}" rows="2" placeholder="Ответ" class="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm">${f.answer || ''}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function addFeature() {
+      content.features = content.features || [];
+      content.features.push({ title: '', description: '' });
+      renderFeatures();
+    }
+    function removeFeature(i) {
+      content.features.splice(i, 1);
+      renderFeatures();
+    }
+    function addPlan() {
+      content.pricing = content.pricing || [];
+      content.pricing.push({ name: '', price: 0, period: 'мес', accounts: 1, clips: 0, features: [], popular: false });
+      renderPricing();
+    }
+    function removePlan(i) {
+      content.pricing.splice(i, 1);
+      renderPricing();
+    }
+    function addFaq() {
+      content.faq = content.faq || [];
+      content.faq.push({ question: '', answer: '' });
+      renderFaq();
+    }
+    function removeFaq(i) {
+      content.faq.splice(i, 1);
+      renderFaq();
+    }
+
+    function collectData() {
+      content.hero = {
+        title: document.getElementById('hero-title').value,
+        subtitle: document.getElementById('hero-subtitle').value,
+        cta_primary: document.getElementById('cta-primary').value,
+        cta_secondary: document.getElementById('cta-secondary').value
+      };
+
+      // Features
+      content.features = [];
+      document.querySelectorAll('#features-list > div').forEach((el, i) => {
+        content.features.push({
+          title: el.querySelector('[data-field="title"]').value,
+          description: el.querySelector('[data-field="description"]').value
+        });
+      });
+
+      // Steps
+      content.steps = [];
+      document.querySelectorAll('#steps-list > div').forEach((el, i) => {
+        content.steps.push({
+          number: String(i + 1).padStart(2, '0'),
+          title: el.querySelector('[data-step-field="title"]').value,
+          description: el.querySelector('[data-step-field="description"]').value
+        });
+      });
+
+      // Pricing
+      content.pricing = [];
+      document.querySelectorAll('#pricing-list > div').forEach((el, i) => {
+        const featuresText = el.querySelector('[data-plan="features"]').value;
+        content.pricing.push({
+          name: el.querySelector('[data-plan="name"]').value,
+          price: Number(el.querySelector('[data-plan="price"]').value) || 0,
+          period: el.querySelector('[data-plan="period"]').value,
+          accounts: Number(el.querySelector('[data-plan="accounts"]').value) || 1,
+          clips: Number(el.querySelector('[data-plan="clips"]').value) || 0,
+          popular: el.querySelector('[data-plan="popular"]').checked,
+          features: featuresText.split('\n').map(s => s.trim()).filter(Boolean)
+        });
+      });
+
+      // FAQ
+      content.faq = [];
+      document.querySelectorAll('#faq-list > div').forEach((el, i) => {
+        content.faq.push({
+          question: el.querySelector('[data-faq="question"]').value,
+          answer: el.querySelector('[data-faq="answer"]').value
+        });
+      });
+    }
+
+    async function saveContent() {
+      collectData();
+      const status = document.getElementById('save-status');
+      status.textContent = 'Сохраняю...';
+
+      try {
+        const res = await fetch('/api/admin/content', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify(content)
+        });
+
+        if (res.ok) {
+          status.textContent = '✓ Успешно сохранено';
+          status.className = 'text-center text-sm mt-2 text-green-400';
+        } else {
+          status.textContent = 'Ошибка сохранения';
+          status.className = 'text-center text-sm mt-2 text-red-400';
+        }
+      } catch (err) {
+        status.textContent = 'Ошибка соединения';
+        status.className = 'text-center text-sm mt-2 text-red-400';
+      }
+    }
+  </script>
+</body>
+</html>
