@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClipForge — автоматическая нарезка стримов</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: { 900: '#0a0a0f', 800: '#12121a', 700: '#1a1a24', 600: '#252532' },
+            accent: { DEFAULT: '#8b5cf6', light: '#a78bfa', dark: '#7c3aed' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, #a78bfa 0%, #818cf8 50%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-dark-900 text-white antialiased">
+
+  <header class="fixed top-0 left-0 right-0 z-50 bg-dark-900/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center font-bold text-sm">CF</div>
+        <span class="font-semibold text-lg" id="site-name">ClipForge</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-white/70">
+        <a href="#features" class="hover:text-white transition">Возможности</a>
+        <a href="#how" class="hover:text-white transition">Как работает</a>
+        <a href="#pricing" class="hover:text-white transition">Тарифы</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+      <a href="#pricing" class="btn-primary px-5 py-2 rounded-full text-sm font-medium">Начать</a>
+    </div>
+  </header>
+
+  <section class="pt-32 pb-20 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-white/70 mb-8">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        Twitch · YouTube · Kick
+      </div>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6" id="hero-title">
+        Твой стрим.<br><span class="gradient-text">Нарезан. Уже в ленте.</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-white/60 max-w-2xl mx-auto mb-10" id="hero-subtitle">
+        Автоматическая нарезка стримов в реальном времени. Без монтажа руками.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#pricing" class="btn-primary px-8 py-3.5 rounded-full font-semibold" id="cta-primary">Начать бесплатно</a>
+        <a href="#how" class="px-8 py-3.5 rounded-full font-medium border border-white/15 hover:bg-white/5 transition" id="cta-secondary">Смотреть как работает</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-4">Всё, что нужно для контент-фермы</h2>
+      <p class="text-white/50 text-center mb-14">От записи стрима до публикации — полностью на автомате</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="features-grid"></div>
+    </div>
+  </section>
+
+  <section id="how" class="py-20 px-6 bg-dark-800/50">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-4">Три шага. Ноль монтажа.</h2>
+      <p class="text-white/50 text-center mb-14">Настроил один раз — дальше работает само</p>
+      <div class="grid md:grid-cols-3 gap-8" id="steps-grid"></div>
+    </div>
+  </section>
+
+  <section id="pricing" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-4">Платишь за клипы, а не за воздух</h2>
+      <p class="text-white/50 text-center mb-14">Выбери тариф под количество аккаунтов</p>
+      <div class="grid md:grid-cols-3 gap-6" id="pricing-grid"></div>
+    </div>
+  </section>
+
+  <section id="faq" class="py-20 px-6 bg-dark-800/50">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12">Частые вопросы</h2>
+      <div class="space-y-4" id="faq-list"></div>
+    </div>
+  </section>
+
+  <footer class="py-12 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/40">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center text-xs font-bold">CF</div>
+        <span>ClipForge © 2026</span>
+      </div>
+      <a href="/admin" class="hover:text-white transition">Админка</a>
+    </div>
+  </footer>
+
+  <script>
+    async function loadContent() {
+      try {
+        const res = await fetch('/api/content');
+        const data = await res.json();
+        renderContent(data);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderContent(data) {
+      if (data.hero) {
+        document.getElementById('hero-title').innerHTML = data.hero.title.replace('Нарезан. Уже в ленте.', '<span class="gradient-text">Нарезан. Уже в ленте.</span>');
+        document.getElementById('hero-subtitle').textContent = data.hero.subtitle;
+        document.getElementById('cta-primary').textContent = data.hero.cta_primary;
+        document.getElementById('cta-secondary').textContent = data.hero.cta_secondary;
+      }
+      if (data.site) document.getElementById('site-name').textContent = data.site.name;
+
+      const featuresGrid = document.getElementById('features-grid');
+      if (data.features) {
+        featuresGrid.innerHTML = data.features.map(f => `
+          <div class="bg-dark-700/80 border border-white/5 rounded-2xl p-6">
+            <h3 class="font-semibold text-lg mb-2">${f.title}</h3>
+            <p class="text-white/50 text-sm">${f.description}</p>
+          </div>
+        `).join('');
+      }
+
+      const stepsGrid = document.getElementById('steps-grid');
+      if (data.steps) {
+        stepsGrid.innerHTML = data.steps.map(s => `
+          <div class="text-center">
+            <div class="text-5xl font-extrabold text-violet-500/30 mb-4">${s.number}</div>
+            <h3 class="font-semibold text-xl mb-2">${s.title}</h3>
+            <p class="text-white/50 text-sm">${s.description}</p>
+          </div>
+        `).join('');
+      }
+
+      const pricingGrid = document.getElementById('pricing-grid');
+      if (data.pricing) {
+        pricingGrid.innerHTML = data.pricing.map(p => `
+          <div class="relative bg-dark-700/80 border ${p.popular ? 'border-violet-500' : 'border-white/5'} rounded-2xl p-6 flex flex-col">
+            ${p.popular ? '<div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-violet-500 text-xs font-semibold rounded-full">Популярный</div>' : ''}
+            <h3 class="font-semibold text-xl mb-1">${p.name}</h3>
+            <div class="mb-4"><span class="text-3xl font-bold">${p.price.toLocaleString('ru-RU')} ₽</span><span class="text-white/40">/${p.period}</span></div>
+            <p class="text-sm text-white/50 mb-6">${p.accounts} аккаунтов · ${p.clips} клипов</p>
+            <ul class="space-y-3 mb-8 flex-1">
+              ${p.features.map(f => `<li class="flex items-start gap-2 text-sm text-white/70">✓ ${f}</li>`).join('')}
+            </ul>
+            <button class="w-full py-3 rounded-xl font-medium ${p.popular ? 'btn-primary' : 'bg-white/5 border border-white/10'}">Выбрать</button>
+          </div>
+        `).join('');
+      }
+
+      const faqList = document.getElementById('faq-list');
+      if (data.faq) {
+        faqList.innerHTML = data.faq.map((item, i) => `
+          <div class="bg-dark-700/60 border border-white/5 rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(${i})" class="w-full px-6 py-4 text-left flex justify-between gap-4">
+              <span class="font-medium">${item.question}</span>
+              <span id="faq-icon-${i}">▼</span>
+            </button>
+            <div id="faq-answer-${i}" class="hidden px-6 pb-4 text-white/50 text-sm">${item.answer}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleFaq(i) {
+      document.getElementById('faq-answer-' + i).classList.toggle('hidden');
+    }
+
+    loadContent();
+  </script>
+</body>
+</html>
